@@ -1,0 +1,664 @@
+@import 'tailwindcss';
+
+:root {
+  --canvas: #eeedea;
+  --paper: #fbfaf8;
+  --ink: #252422;
+  --muted: #5e5b56;
+  --accent: #343330;
+  --accent-soft: #e8e6e2;
+  --line: #dedbd6;
+  --line-strong: #b7b3ac;
+  --recessed: #f3f1ee;
+  --control-line: #817d76;
+  --card-shadow: #141414;
+  --course-lift-shadow: -3px 3px 0 var(--card-shadow);
+  --drop-mark: #fff;
+  --calendar-row: 32px;
+  --calendar-grid-heading: 39px;
+  --calendar-shift: 58px;
+  --calendar-block: 24px;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  accent-color: var(--accent);
+  scrollbar-color: var(--control-line) var(--recessed);
+}
+
+::selection { color: var(--paper); background: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { cursor: not-allowed; }
+
+.planner-shell {
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding: 24px 32px;
+}
+
+.planner-workspace {
+  display: grid;
+  grid-template-columns: clamp(15rem, 21vw, 18rem) minmax(0, 1fr);
+  grid-template-areas:
+    "courses calendar"
+    "credit .";
+  reading-flow: grid-rows;
+  gap: 16px;
+}
+
+.weekly-calendar, .course-index {
+  min-inline-size: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+.weekly-calendar { grid-area: calendar; }
+.course-index { grid-area: courses; }
+
+.planner-credit {
+  grid-area: credit;
+  margin-block-start: -8px;
+  color: var(--muted);
+  font-size: .6875rem;
+  line-height: 1.4;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.planner-credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+.calendar-toolbar, .course-index-heading { padding: 16px; }
+
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.calendar-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+
+.bunny-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+}
+
+.bunny-icon::before {
+  content: '';
+  inline-size: 18px;
+  block-size: 22px;
+  background: #fff;
+  clip-path: path('M4.1 10.1 C3.6 7.6 2.9 1.2 5.1 1.2 C7.1 1.1 7.8 5.2 7.8 9.1 Q9.1 8.9 10.4 9.1 C10.5 5 11.4 1.8 13.2 1.8 C15.4 1.9 14.6 7.5 14.1 10.1 C16 11.3 17 13 17 15.1 C17 18.6 13.9 20.8 9 20.8 C4.1 20.8 1 18.6 1 15.1 C1 13 2.1 11.2 4.1 10.1 Z');
+}
+
+.calendar-heading h1, .course-index-heading h2 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.planner-heading-translation {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 300;
+  letter-spacing: normal;
+}
+
+.calendar-count { margin-block-start: 4px; font-variant-numeric: tabular-nums; }
+.calendar-count, .planner-note { color: var(--muted); font-size: .8125rem; }
+.calendar-index-link, .calendar-days { display: none; }
+
+.planner-error {
+  padding: 8px 10px;
+  border-inline-start: 1px solid var(--ink);
+  color: var(--ink);
+  background: var(--accent-soft);
+  font-size: .8125rem;
+}
+
+.toast-stack {
+  position: fixed;
+  z-index: 11;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  display: grid;
+  inline-size: min(21rem, calc(100% - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  --toast-step: min(var(--toast-depth), 2);
+  grid-area: 1 / 1;
+  z-index: calc(0 - var(--toast-depth));
+  translate: 0 calc(var(--toast-step) * 6px);
+  scale: calc(1 - var(--toast-step) * .04) 1;
+  display: grid;
+}
+
+.toast-card {
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  box-shadow: var(--course-lift-shadow);
+  color: var(--ink);
+}
+
+.toast:first-child:not([data-saindo]) { pointer-events: auto; }
+.toast:not(:first-child) :is(.toast-close, .toast-countdown) { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast { transition: translate 150ms ease-out, scale 150ms ease-out; }
+  .toast-card { animation: toast-enter 400ms ease-out both; }
+  .toast[data-saindo] { animation: toast-exit var(--toast-exit-duration) ease-out forwards; }
+}
+
+@keyframes toast-enter {
+  from { transform: translateY(-12px); opacity: 0; }
+}
+
+@keyframes toast-exit {
+  to { opacity: 0; }
+}
+
+.toast-message {
+  padding: 10px 4px 10px 12px;
+  font-size: .8125rem;
+  overflow-wrap: anywhere;
+}
+
+.toast-close {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  margin-inline-end: 6px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.toast-close:hover { background: var(--accent-soft); color: var(--ink); }
+
+.toast-countdown {
+  grid-column: 1 / -1;
+  block-size: 3px;
+  background: #000;
+  transform-origin: left;
+  animation: toast-countdown linear forwards;
+}
+
+@keyframes toast-countdown {
+  to { transform: scaleX(0); }
+}
+
+.calendar-dropzone, .course-index-dropzone { position: relative; isolation: isolate; }
+.calendar-dropzone { --drop-inset-start: var(--calendar-grid-heading); }
+.planner-workspace:has(.course-entry[data-dragging]) .calendar-dropzone::after,
+.planner-workspace:has(.calendar-event[data-dragging]) .course-index-dropzone::after {
+  --drop-stroke: linear-gradient(var(--drop-mark), var(--drop-mark)) no-repeat;
+  content: '';
+  position: absolute;
+  z-index: 4;
+  inset: var(--drop-inset-start, 0px) 0 0;
+  pointer-events: none;
+  background:
+    var(--drop-stroke) center / 32px 2px,
+    var(--drop-stroke) center / 2px 32px,
+    var(--drop-stroke) left 8px top 8px / 16px 2px,
+    var(--drop-stroke) left 8px top 8px / 2px 16px,
+    var(--drop-stroke) right 8px top 8px / 16px 2px,
+    var(--drop-stroke) right 8px top 8px / 2px 16px,
+    var(--drop-stroke) left 8px bottom 8px / 16px 2px,
+    var(--drop-stroke) left 8px bottom 8px / 2px 16px,
+    var(--drop-stroke) right 8px bottom 8px / 16px 2px,
+    var(--drop-stroke) right 8px bottom 8px / 2px 16px #25242240;
+}
+.calendar-grid { overflow-x: auto; }
+.calendar-grid:focus-visible { outline-offset: -2px; }
+.calendar-grid table {
+  table-layout: fixed;
+  border-spacing: 0;
+  inline-size: 100%;
+  min-inline-size: calc(var(--calendar-week-width) + var(--calendar-shift) + var(--calendar-block));
+}
+.calendar-shift-col { inline-size: var(--calendar-shift); }
+.calendar-block-col { inline-size: var(--calendar-block); }
+.calendar-grid col[data-day-visible] { inline-size: var(--calendar-column-width, auto); }
+
+.calendar-grid thead th {
+  block-size: var(--calendar-grid-heading);
+  padding: 0 6px;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--accent-soft);
+  text-transform: capitalize;
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.calendar-grid thead th[data-weekend=true] { background: var(--recessed); color: var(--muted); }
+.calendar-shift-heading { text-align: center; vertical-align: middle; }
+.calendar-grid th[data-weekend], .calendar-grid td { border-inline-start: 1px solid var(--line); }
+.calendar-grid tbody tr { block-size: var(--calendar-row); }
+.calendar-grid tbody th, .calendar-grid td { border-block-start: 1px solid var(--line); }
+.calendar-grid tbody + tbody tr:first-child > *, .calendar-grid tbody:first-of-type tr:first-child > * {
+  border-block-start-color: var(--line-strong);
+}
+
+.calendar-grid td { position: relative; padding: 0; }
+.calendar-grid td[data-weekend=true] { background: var(--recessed); }
+.calendar-grid td:focus-visible { z-index: 2; outline-offset: -2px; }
+
+.calendar-shift {
+  padding: 9px 4px 0 8px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  vertical-align: top;
+  text-align: start;
+  text-transform: capitalize;
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.calendar-block {
+  background: var(--recessed);
+  color: var(--muted);
+  font-size: .6875rem;
+  font-family: ui-monospace, monospace;
+  font-weight: 550;
+}
+
+.calendar-event {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 1px;
+  cursor: grab;
+}
+.calendar-event:active { cursor: grabbing; }
+.calendar-event-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 6px;
+  pointer-events: none;
+  text-align: start;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--paper), var(--ink) var(--event-shade));
+  color: var(--ink);
+}
+
+.calendar-grid:where(:has(.calendar-event:focus-visible):not(:has(.calendar-event[data-hovered]:hover))) .calendar-event[data-focused] {
+  z-index: 2;
+
+  & > .calendar-event-card { border-color: var(--ink); }
+}
+.calendar-event:focus-visible { outline-offset: 1px; }
+.calendar-event-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-size: .6875rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.calendar-event-instructor {
+  flex: none;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--muted), var(--ink) calc(2 * var(--event-shade)));
+  font-size: .5625rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calendar-event[data-single=true] > .calendar-event-card {
+  gap: 1px;
+  padding-block: 0;
+}
+.calendar-event[data-single=true] .calendar-event-name {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calendar-event[data-single=true] .calendar-event-card > span { line-height: 1; }
+
+.course-index-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.course-search-button {
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 1.2rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.course-search-button:hover, .course-search-button[aria-expanded=true] { color: var(--ink); }
+.course-search-icon {
+  position: relative;
+  inline-size: 10px;
+  block-size: 10px;
+  margin: 0 3px 3px 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.course-search-icon::after {
+  content: '';
+  position: absolute;
+  inset: 7px auto auto 7px;
+  inline-size: 5px;
+  border-block-start: 1px solid currentColor;
+  transform: rotate(45deg);
+  transform-origin: left;
+}
+.course-search-body:not([hidden]) { display: flow-root; }
+.course-search-body { flex: none; padding-inline: 16px; overflow: clip; }
+.course-search-input {
+  display: block;
+  min-inline-size: 0;
+  margin-block-end: 12px;
+  inline-size: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  font-size: .875rem;
+}
+.course-search-input:focus { outline: none; background: var(--recessed); }
+.course-search-input::placeholder { color: var(--muted); font-size: .75rem; }
+.course-search-results { padding-inline: 15px; }
+
+.course-progress {
+  display: grid;
+  gap: 6px;
+  padding: 0 16px 12px;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.course-progress strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.course-progress-track {
+  block-size: 2px;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+.course-progress-fill {
+  block-size: 100%;
+  background: var(--accent);
+  transition: inline-size 220ms ease-out;
+}
+.course-progress > .checkbox { margin-block-start: 4px; }
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-block-size: 29px;
+  cursor: pointer;
+}
+:is(.planner-shell, .course-drag-image) input[type='checkbox'] {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 15px;
+  block-size: 15px;
+  border: 1px solid var(--control-line);
+  background: var(--paper);
+  cursor: inherit;
+}
+.planner-shell .course-progress input[type='checkbox'] {
+  inline-size: 12px;
+  block-size: 12px;
+}
+:is(.planner-shell, .course-drag-image) input[type='checkbox']:checked { border-color: var(--accent); background: var(--accent); }
+:is(.planner-shell, .course-drag-image) input[type='checkbox']::before {
+  content: '';
+  inline-size: 5px;
+  block-size: 8px;
+  border: solid var(--paper);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+  scale: .65;
+  opacity: 0;
+}
+:is(.planner-shell, .course-drag-image) input[type='checkbox']:checked::before { scale: 1; opacity: 1; }
+:is(.planner-shell, .course-drag-image) input[type='checkbox']:disabled { cursor: wait; opacity: .55; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .planner-shell input[type='checkbox'] { transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+  .planner-shell input[type='checkbox']::before { transition: opacity 120ms ease-out, scale 150ms ease-out; }
+}
+
+@media (forced-colors: active) {
+  :is(.planner-shell, .course-drag-image) input[type='checkbox'] { appearance: auto; }
+  :is(.planner-shell, .course-drag-image) input[type='checkbox']::before { content: none; }
+}
+
+.course-index-body {
+  border-block-start: 1px solid var(--line);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--line-strong) var(--paper);
+}
+.course-index-body > .planner-note { padding: 12px 15px; }
+.semester + .semester { border-block-start: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Reveal the courses while their full height is available for header alignment. */
+  .semester[open] > .semester-body, .course-search-body:not([hidden]) {
+    animation: disclosure-reveal 220ms ease-out;
+  }
+
+  @keyframes disclosure-reveal {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+}
+
+.semester-heading {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-block-size: 43px;
+  padding: 7px 15px;
+  list-style: none;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 400;
+}
+.semester-heading::-webkit-details-marker { display: none; }
+.semester-heading:focus-visible { outline-offset: -2px; }
+.semester-heading:hover, .semester[open] > .semester-heading { background: var(--accent-soft); }
+.semester-meta { display: flex; flex: none; align-items: center; gap: 13px; }
+.semester-count {
+  position: relative;
+  min-inline-size: 34px;
+  padding: 2px 5px;
+  color: var(--muted);
+  text-align: center;
+  font: 550 .6875rem/1.45 ui-monospace, monospace;
+}
+.semester-count[data-complete=true] { background: var(--line); color: var(--ink); }
+.semester-chevron {
+  inline-size: 7px;
+  block-size: 7px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.semester[open] .semester-chevron { transform: translateY(2px) rotate(225deg); }
+.semester-body { overflow: clip; padding: 0 15px; background: var(--recessed); }
+.semester-body > .planner-note { padding-block: 12px; }
+
+.course-list { display: grid; gap: 8px; padding-block: 12px; }
+.course-entry {
+  position: relative;
+  isolation: isolate;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+@media (any-hover: hover) {
+  .calendar-grid:where(:has(.calendar-event[data-hovered]:hover)) .calendar-event[data-hovered] { z-index: 3; }
+  .calendar-event[data-hovered]:hover { z-index: 4; }
+  .course-list > li:hover > .course-entry:not([data-dragging]),
+  .calendar-grid:where(:has(.calendar-event[data-hovered]:hover)) .calendar-event[data-hovered] > .calendar-event-card {
+    border-color: var(--ink);
+    translate: 3px -3px;
+    box-shadow: var(--course-lift-shadow);
+  }
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .course-list .course-entry, .calendar-event-card {
+    transition-property: translate, box-shadow, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(.2, .7, .3, 1);
+  }
+}
+:is(.course-entry, .calendar-event)[data-dragging] { opacity: 0; }
+.calendar-event[data-dragging] { pointer-events: none; }
+.course-drag-image {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.course-drag-image canvas { position: absolute; inset: 0 auto auto 0; }
+.course-drag-cards {
+  display: grid;
+  gap: 6px;
+  transform: rotate(-5deg);
+}
+.course-drag-cards > :is(.course-entry, .calendar-event) {
+  position: relative;
+  inset-block-start: 0;
+}
+.course-drag-image :is(.course-entry, .calendar-event-card) {
+  border-color: var(--accent);
+  box-shadow: var(--course-lift-shadow);
+}
+.course-entry-heading {
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.course-drag-handle { position: absolute; inset: 0; cursor: grab; }
+.course-drag-handle:active { cursor: grabbing; }
+.course-instructor { margin-block: 3px 5px; color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
+.course-times { color: var(--muted); font-size: .75rem; }
+.course-time-block { font-family: ui-monospace, monospace; }
+.course-completion {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 29px;
+  margin-block-start: 4px;
+  color: var(--muted);
+  font-size: .75rem;
+  cursor: pointer;
+}
+.course-completion[data-complete=true] { color: var(--ink); }
+
+@media (width >= 960px) {
+  .planner-shell {
+    display: grid;
+    align-content: safe center;
+    min-block-size: 100dvh;
+  }
+  .course-index { display: flex; flex-direction: column; }
+  .course-index-dropzone { display: flex; flex-direction: column; flex: 1; min-block-size: 0; }
+  .course-index-body {
+    /* Let the calendar set the grid row height, even with semesters expanded. */
+    contain: size;
+    flex: 1;
+  }
+}
+
+@media (width < 960px) {
+  .planner-shell { padding-inline: 20px; }
+  .planner-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "calendar"
+      "courses"
+      "credit";
+  }
+  .course-index-body { block-size: min(30rem, 60dvh); }
+  .calendar-index-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 32px;
+    color: var(--accent);
+    font-size: .8125rem;
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+  .calendar-index-link:hover { text-decoration: underline; }
+}
+
+@media (max-width: 760px) {
+  :root { --calendar-row: 29px; }
+  .planner-shell { padding: 12px 12px 24px; }
+  .planner-workspace { gap: 12px; }
+  .calendar-toolbar { padding: 12px; }
+  .calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    padding: 0 8px 9px;
+  }
+  .calendar-days button {
+    position: relative;
+    min-block-size: 42px;
+    padding-block-end: 5px;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .calendar-days button:hover { background: var(--accent-soft); }
+  .calendar-days button[aria-pressed=true] { color: var(--paper); background: var(--accent); }
+  .calendar-day-dot {
+    position: absolute;
+    inset-block-end: 6px;
+    inset-inline-start: calc(50% - 2px);
+    inline-size: 4px;
+    block-size: 4px;
+    background: currentColor;
+  }
+  .calendar-grid table { min-inline-size: calc(var(--calendar-day-width) + var(--calendar-shift) + var(--calendar-block)); }
+  .calendar-grid [data-day-visible=false] { display: none; }
+  .calendar-grid col[data-day-visible=true] { inline-size: auto; }
+  .calendar-event-name { font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-countdown { animation-timing-function: steps(5, end); }
+  .course-progress-fill { transition: none; }
+  .course-index-body { scroll-behavior: auto; }
+}

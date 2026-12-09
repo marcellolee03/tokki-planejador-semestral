@@ -1,0 +1,73 @@
+import { useState } from 'react'
+import usePreviaDeArraste from '../../hooks/usePreviaDeArraste'
+import { TIPO_ARRASTE_DISCIPLINA } from '../../models/Calendario'
+import type { Disciplina } from '../../models/Disciplina'
+
+interface DisciplinaCardProps {
+  chave: string
+  disciplina: Disciplina
+  calendarioDisponivel: boolean
+  onConclusaoChange: (concluida: boolean) => Promise<void>
+}
+
+export default function DisciplinaCard({ chave, disciplina, calendarioDisponivel, onConclusaoChange }: DisciplinaCardProps) {
+  const { nome, professor, horarios, concluida } = disciplina
+  const [gravando, setGravando] = useState(false)
+  const [erro, setErro] = useState(false)
+  const { cartao, arrastando, iniciarArraste, encerrarArraste } = usePreviaDeArraste<HTMLElement>(TIPO_ARRASTE_DISCIPLINA, chave, 'copy')
+
+  async function atualizarConclusao(marcada: boolean) {
+    setGravando(true)
+    setErro(false)
+
+    try {
+      await onConclusaoChange(marcada)
+    } catch {
+      setErro(true)
+    } finally {
+      setGravando(false)
+    }
+  }
+
+  return (
+    <article
+      ref={cartao}
+      className="course-entry"
+      data-dragging={arrastando || undefined}
+    >
+      <h3 className="course-entry-heading">{nome}</h3>
+      <p className="course-instructor">{professor}</p>
+      {horarios.length > 0 ? (
+        <ul className="course-times" aria-label="Horários">
+          {horarios.map(({ dia, turno, bloco }) => (
+            <li key={JSON.stringify([dia, turno, bloco])}>
+              {dia} · {turno} · <span className="course-time-block">{bloco}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="planner-note">Nenhum horário informado</p>
+      )}
+      {calendarioDisponivel && (
+        <div
+          className="course-drag-handle"
+          draggable
+          aria-hidden="true"
+          onDragStart={iniciarArraste}
+          onDragEnd={encerrarArraste}
+        />
+      )}
+      <label className="course-completion" data-complete={concluida}>
+        <input
+          type="checkbox"
+          checked={concluida}
+          disabled={gravando}
+          onChange={(event) => atualizarConclusao(event.currentTarget.checked)}
+          aria-label={`Concluída — ${nome}`}
+        />
+        Concluída
+      </label>
+      {erro && <p role="alert" className="planner-error">Não foi possível salvar. Tente novamente.</p>}
+    </article>
+  )
+}

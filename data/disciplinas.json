@@ -1,0 +1,540 @@
+[
+  {
+    "nome": "TEORIA DOS GRAFOS",
+    "semestre": "4",
+    "professor": "MARCOS JOSE NEGREIROS GOMES",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "CALCULO NUMERICO",
+    "semestre": "4",
+    "professor": "GERARDO VALDISIO RODRIGUES VIANA",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sexta", "turno": "manhã", "bloco": "AB"},
+      {"dia": "sexta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "AVALIACAO DE DESEMPENHO",
+    "semestre": "4",
+    "professor": "JOSE EVERARDO BESSA MAIA",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "REDES DE COMPUTADORES",
+    "semestre": "5",
+    "professor": "RAFAEL LOPES GOMES",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "PROGRAMACAO MATEMATICA",
+    "semestre": "6",
+    "professor": "MARCOS JOSE NEGREIROS GOMES",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "SEGURANCA EM REDES",
+    "semestre": "99",
+    "professor": "ANDRE LUIZ MOURA DOS SANTOS",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "REDES NEURAIS ARTIFICIAIS",
+    "semestre": "99",
+    "professor": "MATHEUS SANTOS ARAUJO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "PROGRAMACAO E ALGORITMOS",
+    "semestre": "1",
+    "professor": "ANA LUIZA BESSA DE PAULA BARROS",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "MATEMATICA DISCRETA",
+    "semestre": "1",
+    "professor": "DAVI LUSTOSA DA SILVA",
+    "concluida": true,
+    "horarios": [
+      {"dia": "segunda", "turno": "tarde", "bloco": "AB"},
+      {"dia": "quarta", "turno": "tarde", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "CALCULO DIFERENCIAL E INTEGRAL I",
+    "semestre": "1",
+    "professor": "ONEZIMO CARLOS VIANA CARDOSO",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "tarde", "bloco": "CD"},
+      {"dia": "quinta", "turno": "tarde", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "GEOMETRIA ANALITICA",
+    "semestre": "1",
+    "professor": "CLAUDIA REBOUCAS LIMA FERNANDES",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "tarde", "bloco": "AB"},
+      {"dia": "quinta", "turno": "tarde", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "ORGANIZACAO DE COMPUTADORES",
+    "semestre": "1",
+    "professor": "HENRIQUE VIANA OLIVEIRA",
+    "concluida": true,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "PROGRAMACAO ORIENTADA A OBJETO",
+    "semestre": "2",
+    "professor": "PAULO HENRIQUE MENDES MAIA",
+    "concluida": true,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "ARQUITETURA DE COMPUTADORES",
+    "semestre": "2",
+    "professor": "CARLOS HENRIQUE ORIA OLIVEIRA QUEVEDO",
+    "concluida": true,
+    "horarios": [
+      {"dia": "sexta", "turno": "manhã", "bloco": "AB"},
+      {"dia": "sexta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "CALCULO DIFERENCIAL E INTEGRAL II",
+    "semestre": "2",
+    "professor": "ANDRE LUIZ ARAUJO DA COSTA",
+    "concluida": true,
+    "horarios": [
+      {"dia": "quarta", "turno": "tarde", "bloco": "CD"},
+      {"dia": "sexta", "turno": "tarde", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "ALGEBRA LINEAR PARA COMPUTACAO",
+    "semestre": "2",
+    "professor": "THELMO PONTES DE ARAUJO",
+    "concluida": true,
+    "horarios": [
+      {"dia": "segunda", "turno": "tarde", "bloco": "AB"},
+      {"dia": "quarta", "turno": "tarde", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "FISICA PARA COMPUTACAO",
+    "semestre": "2",
+    "professor": "ZEANE VIEIRA BORGES",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "tarde", "bloco": "AB"},
+      {"dia": "quinta", "turno": "tarde", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "LOGICA PARA COMPUTACAO",
+    "semestre": "2",
+    "professor": "HENRIQUE VIANA OLIVEIRA",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "ESTRUTURA DE DADOS",
+    "semestre": "3",
+    "professor": "BONFIM AMARO JUNIOR",
+    "concluida": true,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "SISTEMAS OPERACIONAIS",
+    "semestre": "3",
+    "professor": "CARLOS HENRIQUE ORIA OLIVEIRA QUEVEDO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "quinta", "turno": "tarde", "bloco": "AB"},
+      {"dia": "sexta", "turno": "tarde", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "CALCULO DIFERENC. E INTEGRAL III",
+    "semestre": "3",
+    "professor": "EMANOEL FERREIRA DE SOUZA",
+    "concluida": true,
+    "horarios": [
+      {"dia": "quarta", "turno": "tarde", "bloco": "CD"},
+      {"dia": "sexta", "turno": "tarde", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "COMPUTACAO GRAFICA",
+    "semestre": "3",
+    "professor": "MATHEUS SANTOS ARAUJO",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "PROBABILIDADE E ESTATISTICA",
+    "semestre": "3",
+    "professor": "JULIO CESAR GADELHA",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "tarde", "bloco": "CD"},
+      {"dia": "quinta", "turno": "tarde", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "TEORIA DOS AUTOMATOS E LING. FORMAIS",
+    "semestre": "3",
+    "professor": "ANDRE LUIZ MOURA DOS SANTOS",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "ENGENHARIA DE SOFTWARE",
+    "semestre": "4",
+    "professor": "MARIA ELIZABETH SUCUPIRA FURTADO",
+    "concluida": true,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "CALCULO NUMERICO",
+    "semestre": "4",
+    "professor": "RENAN SILVA",
+    "concluida": false,
+    "horarios": [
+      {"dia": "quarta", "turno": "tarde", "bloco": "AB"},
+      {"dia": "sexta", "turno": "tarde", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "TEORIA DA COMPUTABILIDADE",
+    "semestre": "4",
+    "professor": "BONFIM AMARO JUNIOR",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "tarde", "bloco": "AB"},
+      {"dia": "quinta", "turno": "tarde", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "BANCO DE DADOS",
+    "semestre": "4",
+    "professor": "GUY BARROSO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "PROGRAMACAO CONCORRENTE E PARALELA",
+    "semestre": "5",
+    "professor": "MARCIAL PORTO FERNANDEZ",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "INTELIGENCIAL COMPUTACIONAL",
+    "semestre": "5",
+    "professor": "GUSTAVO AUGUSTO LIMA DE CAMPOS",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "ANALISE E PROJETO DE SOFTWARE",
+    "semestre": "5",
+    "professor": "MATHEUS HENRIQUE ESTEVES PAIXAO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sexta", "turno": "manhã", "bloco": "AB"},
+      {"dia": "sexta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "PROJETO E ANALISE DE ALGORITMOS",
+    "semestre": "5",
+    "professor": "HENRIQUE VIANA OLIVEIRA",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "PROCESSAMENTO DE IMAGENS",
+    "semestre": "6",
+    "professor": "THELMO PONTES DE ARAUJO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "PROCESSAMENTO DE IMAGENS",
+    "semestre": "6",
+    "professor": "MATHEUS SANTOS ARAUJO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "tarde", "bloco": "AB"},
+      {"dia": "quinta", "turno": "tarde", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "INTERACAO HUMANO COMPUTADOR",
+    "semestre": "6",
+    "professor": "MARIA ELIZABETH SUCUPIRA FURTADO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "SISTEMAS DISTRIBUIDOS",
+    "semestre": "6",
+    "professor": "MARCIAL PORTO FERNANDEZ",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "COMPILADORES",
+    "semestre": "6",
+    "professor": "ANDRE LUIZ MOURA DOS SANTOS",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "INFORMATICA NA SOCIEDADE E ETICA",
+    "semestre": "7",
+    "professor": "ANDRE LUIZ MOURA DOS SANTOS",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "CIENCIA DE DADOS",
+    "semestre": "7",
+    "professor": "ANA LUIZA BESSA DE PAULA BARROS",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "ADMINISTRACAO E EMPREEND. P/ COMPUTACAO",
+    "semestre": "7",
+    "professor": "JORGE LUIZ DE SOUZA EVARISTO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "E"},
+      {"dia": "terça", "turno": "manhã", "bloco": "F"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "E"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "F"}
+    ]
+  },
+  {
+    "nome": "PESQUISA EM COMPUTACAO",
+    "semestre": "7",
+    "professor": "JERFFESON TEIXEIRA DE SOUZA",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "ESTAGIO",
+    "semestre": "7",
+    "professor": "JOSE EVERARDO BESSA MAIA",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sábado", "turno": "manhã", "bloco": "AB"},
+      {"dia": "sábado", "turno": "manhã", "bloco": "CD"},
+      {"dia": "sábado", "turno": "manhã", "bloco": "E"},
+      {"dia": "sábado", "turno": "manhã", "bloco": "F"}
+    ]
+  },
+  {
+    "nome": "PROJETO FINAL",
+    "semestre": "8",
+    "professor": "GUY BARROSO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sábado", "turno": "tarde", "bloco": "AB"},
+      {"dia": "sábado", "turno": "tarde", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "EXTENSAO I",
+    "semestre": "5",
+    "professor": "MARIA ELIZABETH SUCUPIRA FURTADO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "E"},
+      {"dia": "terça", "turno": "manhã", "bloco": "E"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "E"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "E"}
+    ]
+  },
+  {
+    "nome": "EXTENSAO II",
+    "semestre": "6",
+    "professor": "ISMAYLE DE SOUSA SANTOS",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sexta", "turno": "manhã", "bloco": "AB"},
+      {"dia": "sexta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "EXTENSAO III",
+    "semestre": "7",
+    "professor": "PAULO HENRIQUE MENDES MAIA",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sexta", "turno": "manhã", "bloco": "AB"},
+      {"dia": "sexta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "EXTENSAO IV",
+    "semestre": "8",
+    "professor": "JERFFESON TEIXEIRA DE SOUZA",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sexta", "turno": "manhã", "bloco": "AB"},
+      {"dia": "sexta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "SEGURANCA EM REDES",
+    "semestre": "99",
+    "professor": "RAFAEL LOPES GOMES",
+    "concluida": false,
+    "horarios": [
+      {"dia": "segunda", "turno": "manhã", "bloco": "AB"},
+      {"dia": "quarta", "turno": "manhã", "bloco": "AB"}
+    ]
+  },
+  {
+    "nome": "TOPIC. ESPECIAIS INTELIG. COMPUTACIONA",
+    "semestre": "99",
+    "professor": "BONFIM AMARO JUNIOR",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "manhã", "bloco": "CD"},
+      {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "EXTENSAO V",
+    "semestre": "8",
+    "professor": "GUY BARROSO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sexta", "turno": "manhã", "bloco": "AB"},
+      {"dia": "sexta", "turno": "manhã", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "ESTAGIO II",
+    "semestre": "9",
+    "professor": "FERNANDO ANTONIO RIVAS MAXIMUS DENIS",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sexta", "turno": "tarde", "bloco": "AB"},
+      {"dia": "sexta", "turno": "tarde", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "PROJETO FINAL",
+    "semestre": "9",
+    "professor": "GUY BARROSO",
+    "concluida": false,
+    "horarios": [
+      {"dia": "sábado", "turno": "tarde", "bloco": "AB"},
+      {"dia": "sábado", "turno": "tarde", "bloco": "CD"}
+    ]
+  },
+  {
+    "nome": "ESTATÍSTICA",
+    "semestre": "",
+    "professor": "JULIO CESAR GADELHA",
+    "concluida": false,
+    "horarios": [
+      {"dia": "terça", "turno": "tarde", "bloco": "EF"},
+      {"dia": "terça", "turno": "noite", "bloco": "AB"},
+      {"dia": "quinta", "turno": "tarde", "bloco": "EF"},
+      {"dia": "quinta", "turno": "noite", "bloco": "AB"}
+    ]
+  }
+]
