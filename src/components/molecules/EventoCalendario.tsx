@@ -2,16 +2,7 @@ import type { CSSProperties, DragEvent } from 'react'
 import usePreviaDeArraste from '../../hooks/usePreviaDeArraste'
 import { letrasDosBlocos, TIPO_ARRASTE_EVENTO } from '../../models/Calendario'
 import type { FaixaDoCalendario } from '../../models/Calendario'
-
-const conectivos = new Set(['a', 'as', 'com', 'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'na', 'nas', 'no', 'nos', 'o', 'os', 'para', 'por'])
-
-function formatarNome(texto: string) {
-  return texto.trim().toLocaleLowerCase('pt-BR').replace(/(\p{L})([\p{L}\p{M}]*)/gu, (palavra, inicial, restante, posicao) => {
-    if (/^[ivx]+$/.test(palavra)) return palavra.toUpperCase()
-    if (posicao > 0 && conectivos.has(palavra)) return palavra
-    return inicial.toLocaleUpperCase('pt-BR') + restante
-  })
-}
+import { formatarNome } from '../../models/Disciplina'
 
 interface EventoCalendarioProps {
   faixa: FaixaDoCalendario

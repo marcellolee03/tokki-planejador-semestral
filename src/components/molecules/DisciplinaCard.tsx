@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import usePreviaDeArraste from '../../hooks/usePreviaDeArraste'
 import { TIPO_ARRASTE_DISCIPLINA } from '../../models/Calendario'
+import { formatarNome } from '../../models/Disciplina'
 import type { Disciplina } from '../../models/Disciplina'
 
 interface DisciplinaCardProps {
@@ -12,6 +13,7 @@ interface DisciplinaCardProps {
 
 export default function DisciplinaCard({ chave, disciplina, calendarioDisponivel, onConclusaoChange }: DisciplinaCardProps) {
   const { nome, professor, horarios, concluida } = disciplina
+  const nomeDisciplina = formatarNome(nome)
   const [gravando, setGravando] = useState(false)
   const [erro, setErro] = useState(false)
   const { cartao, arrastando, iniciarArraste, encerrarArraste } = usePreviaDeArraste<HTMLElement>(TIPO_ARRASTE_DISCIPLINA, chave, 'copy')
@@ -35,8 +37,8 @@ export default function DisciplinaCard({ chave, disciplina, calendarioDisponivel
       className="course-entry"
       data-dragging={arrastando || undefined}
     >
-      <h3 className="course-entry-heading">{nome}</h3>
-      <p className="course-instructor">{professor}</p>
+      <h3 className="course-entry-heading">{nomeDisciplina}</h3>
+      <p className="course-instructor">{formatarNome(professor)}</p>
       {horarios.length > 0 ? (
         <ul className="course-times" aria-label="Horários">
           {horarios.map(({ dia, turno, bloco }) => (
@@ -63,7 +65,7 @@ export default function DisciplinaCard({ chave, disciplina, calendarioDisponivel
           checked={concluida}
           disabled={gravando}
           onChange={(event) => atualizarConclusao(event.currentTarget.checked)}
-          aria-label={`Concluída — ${nome}`}
+          aria-label={`Concluída — ${nomeDisciplina}`}
         />
         Concluída
       </label>
