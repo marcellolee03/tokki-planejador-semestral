@@ -13,7 +13,7 @@ export default function HomePage() {
   const [erro, setErro] = useState(false)
   const [noCalendario, setNoCalendario] = useState<Set<string> | null>(null)
   const [remocoesPendentes, setRemocoesPendentes] = useState(() => new Set<string>())
-  const [erroCalendario, setErroCalendario] = useState('')
+  const [falhaAoCarregarCalendario, setFalhaAoCarregarCalendario] = useState(false)
   const [mostrarConcluidas, setMostrarConcluidas] = useState(true)
   const [busca, setBusca] = useState('')
   const notificar = useToast()
@@ -23,7 +23,7 @@ export default function HomePage() {
     .filter((chave) => !remocoesPendentes.has(chave))
     .map((chave) => registrosPorChave.get(chave))
     .filter((registro) => registro !== undefined)
-  const carregandoCalendario = noCalendario === null && !erroCalendario
+  const carregandoCalendario = noCalendario === null && !falhaAoCarregarCalendario
   const concluidas = registros?.filter(({ disciplina }) => disciplina.concluida).length ?? 0
 
   useEffect(() => {
@@ -36,7 +36,9 @@ export default function HomePage() {
         const dados: RegistroDisciplina[] = await resposta.json()
         setRegistros(dados)
       } catch {
-        if (!controller.signal.aborted) setErro(true)
+        if (controller.signal.aborted) return
+        setErro(true)
+        notificar('Não foi possível carregar os horários das disciplinas. Recarregue a página para tentar novamente.')
       }
     }
 
@@ -47,14 +49,16 @@ export default function HomePage() {
         const { disciplinas }: CalendarioSalvo = await resposta.json()
         if (!controller.signal.aborted) setNoCalendario(new Set(disciplinas))
       } catch {
-        if (!controller.signal.aborted) setErroCalendario('Não foi possível carregar o calendário. Recarregue a página para tentar novamente.')
+        if (controller.signal.aborted) return
+        setFalhaAoCarregarCalendario(true)
+        notificar('Não foi possível carregar o calendário. Recarregue a página para tentar novamente.')
       }
     }
 
     carregarDisciplinas()
     carregarCalendario()
     return () => controller.abort()
-  }, [])
+  }, [notificar])
 
   async function atualizarConclusao(chave: string, concluida: boolean) {
     const resposta = await fetch('/api/disciplinas', {
@@ -90,7 +94,6 @@ export default function HomePage() {
 
     pendentes.add(chave)
     if (!selecionada) setRemocoesPendentes((anteriores) => new Set(anteriores).add(chave))
-    setErroCalendario('')
 
     try {
       const resposta = await fetch('/api/calendario', {
@@ -115,7 +118,7 @@ export default function HomePage() {
         return atualizadas
       })
     } catch {
-      setErroCalendario('Não foi possível salvar a alteração no calendário. Tente novamente.')
+      notificar('Não foi possível salvar a alteração no calendário. Tente novamente.')
     } finally {
       pendentes.delete(chave)
       if (!selecionada) {
@@ -141,9 +144,6 @@ export default function HomePage() {
       <div className="planner-workspace">
         <CalendarioSemanal
           registros={registrosNoCalendario}
-          carregando={!erro && (carregandoCalendario || registros === null)}
-          indisponivel={erro || (noCalendario === null && Boolean(erroCalendario))}
-          erro={erroCalendario || (erro ? 'Não foi possível carregar os horários das disciplinas. Recarregue a página para tentar novamente.' : '')}
           onAdicionar={adicionarAoCalendario}
           onRemover={removerDoCalendario}
         />

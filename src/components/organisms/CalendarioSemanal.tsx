@@ -7,16 +7,13 @@ import EventoCalendario from '../molecules/EventoCalendario'
 
 interface CalendarioSemanalProps {
   registros: readonly RegistroDisciplina[]
-  carregando: boolean
-  indisponivel: boolean
-  erro: string
   onAdicionar: (chave: string) => void
   onRemover: (chave: string) => void
 }
 
 const abreviaturas = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
 
-export default function CalendarioSemanal({ registros, carregando, indisponivel, erro, onAdicionar, onRemover }: CalendarioSemanalProps) {
+export default function CalendarioSemanal({ registros, onAdicionar, onRemover }: CalendarioSemanalProps) {
   const [diaEscolhido, setDiaEscolhido] = useState<string>()
   const [disciplinaEmFoco, setDisciplinaEmFoco] = useState<string>()
   const [disciplinaSobCursor, setDisciplinaSobCursor] = useState<string>()
@@ -73,7 +70,6 @@ export default function CalendarioSemanal({ registros, carregando, indisponivel,
           <IconeCoelho />
         </div>
       </div>
-      {erro && <p className="planner-error" role="alert">{erro}</p>}
       <div className="calendar-days" role="group" aria-label="Dia da semana">
         {diasDaSemana.map((dia, indice) => (
           <button
