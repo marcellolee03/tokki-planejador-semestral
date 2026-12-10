@@ -29,7 +29,7 @@
     "nome": "AVALIACAO DE DESEMPENHO",
     "semestre": "4",
     "professor": "JOSE EVERARDO BESSA MAIA",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "manhã", "bloco": "AB"},
       {"dia": "quinta", "turno": "manhã", "bloco": "AB"}
@@ -73,8 +73,7 @@
   },
   {
     "codigo": "CC109",
-    "prereq": "CC091",
-    "prereqNome": "INTELIGENCIA COMPUTACIONAL",
+    "prereq": "CC140",
     "nome": "REDES NEURAIS ARTIFICIAIS",
     "semestre": "99",
     "professor": "MATHEUS SANTOS ARAUJO",
@@ -90,7 +89,7 @@
     "nome": "PROGRAMACAO E ALGORITMOS",
     "semestre": "1",
     "professor": "ANA LUIZA BESSA DE PAULA BARROS",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "manhã", "bloco": "CD"},
       {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
@@ -102,7 +101,7 @@
     "nome": "MATEMATICA DISCRETA",
     "semestre": "1",
     "professor": "DAVI LUSTOSA DA SILVA",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "segunda", "turno": "tarde", "bloco": "AB"},
       {"dia": "quarta", "turno": "tarde", "bloco": "AB"}
@@ -114,7 +113,7 @@
     "nome": "CALCULO DIFERENCIAL E INTEGRAL I",
     "semestre": "1",
     "professor": "ONEZIMO CARLOS VIANA CARDOSO",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "tarde", "bloco": "CD"},
       {"dia": "quinta", "turno": "tarde", "bloco": "CD"}
@@ -126,7 +125,7 @@
     "nome": "GEOMETRIA ANALITICA",
     "semestre": "1",
     "professor": "CLAUDIA REBOUCAS LIMA FERNANDES",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "tarde", "bloco": "AB"},
       {"dia": "quinta", "turno": "tarde", "bloco": "AB"}
@@ -138,7 +137,7 @@
     "nome": "ORGANIZACAO DE COMPUTADORES",
     "semestre": "1",
     "professor": "HENRIQUE VIANA OLIVEIRA",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
       {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
@@ -150,7 +149,7 @@
     "nome": "PROGRAMACAO ORIENTADA A OBJETO",
     "semestre": "2",
     "professor": "PAULO HENRIQUE MENDES MAIA",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
       {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
@@ -162,7 +161,7 @@
     "nome": "ARQUITETURA DE COMPUTADORES",
     "semestre": "2",
     "professor": "CARLOS HENRIQUE ORIA OLIVEIRA QUEVEDO",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "sexta", "turno": "manhã", "bloco": "AB"},
       {"dia": "sexta", "turno": "manhã", "bloco": "CD"}
@@ -174,7 +173,7 @@
     "nome": "CALCULO DIFERENCIAL E INTEGRAL II",
     "semestre": "2",
     "professor": "ANDRE LUIZ ARAUJO DA COSTA",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "quarta", "turno": "tarde", "bloco": "CD"},
       {"dia": "sexta", "turno": "tarde", "bloco": "CD"}
@@ -186,7 +185,7 @@
     "nome": "ALGEBRA LINEAR PARA COMPUTACAO",
     "semestre": "2",
     "professor": "THELMO PONTES DE ARAUJO",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "segunda", "turno": "tarde", "bloco": "AB"},
       {"dia": "quarta", "turno": "tarde", "bloco": "AB"}
@@ -198,7 +197,7 @@
     "nome": "FISICA PARA COMPUTACAO",
     "semestre": "2",
     "professor": "ZEANE VIEIRA BORGES",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "tarde", "bloco": "AB"},
       {"dia": "quinta", "turno": "tarde", "bloco": "AB"}
@@ -210,7 +209,7 @@
     "nome": "LOGICA PARA COMPUTACAO",
     "semestre": "2",
     "professor": "HENRIQUE VIANA OLIVEIRA",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "manhã", "bloco": "CD"},
       {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
@@ -222,7 +221,7 @@
     "nome": "ESTRUTURA DE DADOS",
     "semestre": "3",
     "professor": "BONFIM AMARO JUNIOR",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "segunda", "turno": "manhã", "bloco": "CD"},
       {"dia": "quarta", "turno": "manhã", "bloco": "CD"}
@@ -246,7 +245,7 @@
     "nome": "CALCULO DIFERENC. E INTEGRAL III",
     "semestre": "3",
     "professor": "EMANOEL FERREIRA DE SOUZA",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "quarta", "turno": "tarde", "bloco": "CD"},
       {"dia": "sexta", "turno": "tarde", "bloco": "CD"}
@@ -258,7 +257,7 @@
     "nome": "COMPUTACAO GRAFICA",
     "semestre": "3",
     "professor": "MATHEUS SANTOS ARAUJO",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "manhã", "bloco": "CD"},
       {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
@@ -270,7 +269,7 @@
     "nome": "PROBABILIDADE E ESTATISTICA",
     "semestre": "3",
     "professor": "JULIO CESAR GADELHA",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "tarde", "bloco": "CD"},
       {"dia": "quinta", "turno": "tarde", "bloco": "CD"}
@@ -282,7 +281,7 @@
     "nome": "TEORIA DOS AUTOMATOS E LING. FORMAIS",
     "semestre": "3",
     "professor": "ANDRE LUIZ MOURA DOS SANTOS",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "manhã", "bloco": "AB"},
       {"dia": "quinta", "turno": "manhã", "bloco": "AB"}
@@ -294,7 +293,7 @@
     "nome": "ENGENHARIA DE SOFTWARE",
     "semestre": "4",
     "professor": "MARIA ELIZABETH SUCUPIRA FURTADO",
-    "concluida": true,
+    "concluida": false,
     "horarios": [
       {"dia": "terça", "turno": "manhã", "bloco": "CD"},
       {"dia": "quinta", "turno": "manhã", "bloco": "CD"}
@@ -351,7 +350,7 @@
   {
     "codigo": "CC140",
     "prereq": "CC131",
-    "nome": "INTELIGENCIAL COMPUTACIONAL",
+    "nome": "INTELIGENCIA COMPUTACIONAL",
     "semestre": "5",
     "professor": "GUSTAVO AUGUSTO LIMA DE CAMPOS",
     "concluida": false,
