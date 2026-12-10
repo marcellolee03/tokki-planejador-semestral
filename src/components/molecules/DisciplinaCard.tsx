@@ -8,10 +8,14 @@ interface DisciplinaCardProps {
   chave: string
   disciplina: Disciplina
   calendarioDisponivel: boolean
+  desabilitada?: boolean
+  nomePreRequisito?: string
   onConclusaoChange: (concluida: boolean) => Promise<void>
 }
 
-export default function DisciplinaCard({ chave, disciplina, calendarioDisponivel, onConclusaoChange }: DisciplinaCardProps) {
+export default function DisciplinaCard({
+  chave, disciplina, calendarioDisponivel, desabilitada = false, nomePreRequisito, onConclusaoChange,
+}: DisciplinaCardProps) {
   const { nome, professor, horarios, concluida } = disciplina
   const nomeDisciplina = formatarNome(nome)
   const [gravando, setGravando] = useState(false)
@@ -35,6 +39,8 @@ export default function DisciplinaCard({ chave, disciplina, calendarioDisponivel
     <article
       ref={cartao}
       className="course-entry"
+      aria-disabled={desabilitada || undefined}
+      title={desabilitada && nomePreRequisito ? `Bloqueado por: ${formatarNome(nomePreRequisito)}` : undefined}
       data-dragging={arrastando || undefined}
     >
       <h3 className="course-entry-heading">{nomeDisciplina}</h3>
@@ -50,7 +56,7 @@ export default function DisciplinaCard({ chave, disciplina, calendarioDisponivel
       ) : (
         <p className="planner-note">Nenhum horário informado</p>
       )}
-      {calendarioDisponivel && (
+      {!desabilitada && calendarioDisponivel && (
         <div
           className="course-drag-handle"
           draggable
@@ -63,7 +69,7 @@ export default function DisciplinaCard({ chave, disciplina, calendarioDisponivel
         <input
           type="checkbox"
           checked={concluida}
-          disabled={gravando}
+          disabled={desabilitada || gravando}
           onChange={(event) => atualizarConclusao(event.currentTarget.checked)}
           aria-label={`Concluída — ${nomeDisciplina}`}
         />

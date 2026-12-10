@@ -1,6 +1,9 @@
 import type { Horario } from './Horario'
 
 export interface Disciplina {
+  codigo: string | null
+  prereq: string | null
+  prereqNome?: string
   nome: string
   semestre: string
   professor: string
@@ -11,6 +14,20 @@ export interface Disciplina {
 export interface RegistroDisciplina {
   chave: string
   disciplina: Disciplina
+}
+
+export function codigosDasDisciplinasConcluidas(registros: readonly RegistroDisciplina[]) {
+  const codigos = new Set<string>()
+
+  for (const { disciplina: { codigo, concluida } } of registros) {
+    if (concluida && codigo != null) codigos.add(codigo)
+  }
+
+  return codigos
+}
+
+export function temPreRequisitoPendente({ prereq }: Disciplina, codigosConcluidos: ReadonlySet<string>) {
+  return prereq != null && !codigosConcluidos.has(prereq)
 }
 
 const conectivos = new Set(['a', 'as', 'com', 'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'na', 'nas', 'no', 'nos', 'o', 'os', 'para', 'por'])

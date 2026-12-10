@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path'
 import { applyEdits, modify } from 'jsonc-parser'
 import type { Plugin, PreviewServer, ViteDevServer } from 'vite'
 import { motivoParaRecusarInclusao, type CalendarioSalvo } from '../src/models/Calendario.ts'
-import type { Disciplina, RegistroDisciplina } from '../src/models/Disciplina'
+import { codigosDasDisciplinasConcluidas, type Disciplina, type RegistroDisciplina } from '../src/models/Disciplina.ts'
 
 type DisciplinaSalva = Omit<Disciplina, 'concluida'> & { concluida?: unknown }
 type CampoMarcacao = 'concluida' | 'selecionada'
@@ -135,7 +135,8 @@ async function gravarSelecao(arquivo: string, arquivoDisciplinas: string, chave:
     if (correspondencias.length > 1) return 409
 
     const registrosNoCalendario = registros.filter((registro) => selecionadas.has(registro.chave))
-    const erro = motivoParaRecusarInclusao(correspondencias[0], registrosNoCalendario)
+    const codigosConcluidos = codigosDasDisciplinasConcluidas(registros)
+    const erro = motivoParaRecusarInclusao(correspondencias[0], registrosNoCalendario, codigosConcluidos)
     if (erro) return { erro, codigo: 'inclusao_recusada' }
 
     selecionadas.add(chave)

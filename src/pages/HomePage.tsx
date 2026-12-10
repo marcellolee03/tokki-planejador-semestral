@@ -5,7 +5,7 @@ import Sidebar from '../components/organisms/Sidebar'
 import useToast from '../hooks/useToast'
 import { motivoParaRecusarInclusao } from '../models/Calendario'
 import type { CalendarioSalvo } from '../models/Calendario'
-import type { RegistroDisciplina } from '../models/Disciplina'
+import { codigosDasDisciplinasConcluidas, type RegistroDisciplina } from '../models/Disciplina'
 import PageLayout from '../templates/PageLayout'
 
 export default function HomePage() {
@@ -25,6 +25,7 @@ export default function HomePage() {
     .filter((registro) => registro !== undefined)
   const carregandoCalendario = noCalendario === null && !falhaAoCarregarCalendario
   const concluidas = registros?.filter(({ disciplina }) => disciplina.concluida).length ?? 0
+  const codigosConcluidos = codigosDasDisciplinasConcluidas(registros ?? [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -85,7 +86,7 @@ export default function HomePage() {
 
     const registro = registrosPorChave.get(chave)
     if (selecionada && registro) {
-      const motivo = motivoParaRecusarInclusao(registro, registrosNoCalendario)
+      const motivo = motivoParaRecusarInclusao(registro, registrosNoCalendario, codigosConcluidos)
       if (motivo) {
         notificar(motivo)
         return
@@ -165,6 +166,7 @@ export default function HomePage() {
               registros={registros}
               noCalendario={noCalendario ?? new Set()}
               calendarioDisponivel={noCalendario !== null}
+              codigosConcluidos={codigosConcluidos}
               mostrarConcluidas={mostrarConcluidas}
               busca={busca}
               onConclusaoChange={atualizarConclusao}

@@ -1,11 +1,12 @@
 import { useId } from 'react'
-import type { RegistroDisciplina } from '../../models/Disciplina'
+import { temPreRequisitoPendente, type RegistroDisciplina } from '../../models/Disciplina'
 import DisciplinaCard from '../molecules/DisciplinaCard'
 import SemestreDropdown from '../molecules/SemestreDropdown'
 
 interface ListaDeDisciplinasProps {
   registros: readonly RegistroDisciplina[]
   calendarioDisponivel: boolean
+  codigosConcluidos: ReadonlySet<string>
   onConclusaoChange: (chave: string, concluida: boolean) => Promise<void>
 }
 
@@ -19,7 +20,9 @@ function normalizarBusca(texto: string) {
   return texto.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu, '')
 }
 
-function ListaDeDisciplinas({ registros, calendarioDisponivel, onConclusaoChange }: ListaDeDisciplinasProps) {
+function ListaDeDisciplinas({
+  registros, calendarioDisponivel, codigosConcluidos, nomesPorCodigo, onConclusaoChange,
+}: ListaDeDisciplinasProps & { nomesPorCodigo: ReadonlyMap<string | null, string> }) {
   return (
     <ul role="list" className="course-list">
       {registros.map(({ chave, disciplina }) => (
@@ -28,6 +31,8 @@ function ListaDeDisciplinas({ registros, calendarioDisponivel, onConclusaoChange
             chave={chave}
             disciplina={disciplina}
             calendarioDisponivel={calendarioDisponivel}
+            desabilitada={temPreRequisitoPendente(disciplina, codigosConcluidos)}
+            nomePreRequisito={disciplina.prereq == null ? undefined : nomesPorCodigo.get(disciplina.prereq) ?? disciplina.prereqNome}
             onConclusaoChange={(concluida) => onConclusaoChange(chave, concluida)}
           />
         </li>
@@ -37,10 +42,11 @@ function ListaDeDisciplinas({ registros, calendarioDisponivel, onConclusaoChange
 }
 
 export default function DisciplinaSemestres({
-  registros, noCalendario, calendarioDisponivel, mostrarConcluidas, busca, onConclusaoChange,
+  registros, noCalendario, calendarioDisponivel, codigosConcluidos, mostrarConcluidas, busca, onConclusaoChange,
 }: DisciplinaSemestresProps) {
   const grupo = useId()
   const termo = normalizarBusca(busca)
+  const nomesPorCodigo = new Map(registros.map(({ disciplina }) => [disciplina.codigo, disciplina.nome]))
 
   if (busca) {
     const resultados = registros.filter(({ chave, disciplina }) => (
@@ -55,6 +61,8 @@ export default function DisciplinaSemestres({
         <ListaDeDisciplinas
           registros={resultados}
           calendarioDisponivel={calendarioDisponivel}
+          codigosConcluidos={codigosConcluidos}
+          nomesPorCodigo={nomesPorCodigo}
           onConclusaoChange={onConclusaoChange}
         />
       </div>
@@ -99,6 +107,8 @@ export default function DisciplinaSemestres({
               <ListaDeDisciplinas
                 registros={visiveis}
                 calendarioDisponivel={calendarioDisponivel}
+                codigosConcluidos={codigosConcluidos}
+                nomesPorCodigo={nomesPorCodigo}
                 onConclusaoChange={onConclusaoChange}
               />
             ) : (

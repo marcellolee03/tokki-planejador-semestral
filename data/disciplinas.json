@@ -1,5 +1,7 @@
 [
   {
+    "codigo": "CC133",
+    "prereq": "CC126",
     "nome": "TEORIA DOS GRAFOS",
     "semestre": "4",
     "professor": "MARCOS JOSE NEGREIROS GOMES",
@@ -10,6 +12,8 @@
     ]
   },
   {
+    "codigo": "CC135",
+    "prereq": "CC128",
     "nome": "CALCULO NUMERICO",
     "semestre": "4",
     "professor": "GERARDO VALDISIO RODRIGUES VIANA",
@@ -20,6 +24,8 @@
     ]
   },
   {
+    "codigo": "CC134",
+    "prereq": "CC130",
     "nome": "AVALIACAO DE DESEMPENHO",
     "semestre": "4",
     "professor": "JOSE EVERARDO BESSA MAIA",
@@ -30,6 +36,8 @@
     ]
   },
   {
+    "codigo": "CC139",
+    "prereq": "CC134",
     "nome": "REDES DE COMPUTADORES",
     "semestre": "5",
     "professor": "RAFAEL LOPES GOMES",
@@ -40,6 +48,8 @@
     ]
   },
   {
+    "codigo": "CC143",
+    "prereq": "CC135",
     "nome": "PROGRAMACAO MATEMATICA",
     "semestre": "6",
     "professor": "MARCOS JOSE NEGREIROS GOMES",
@@ -50,6 +60,8 @@
     ]
   },
   {
+    "codigo": "CC158",
+    "prereq": "CC139",
     "nome": "SEGURANCA EM REDES",
     "semestre": "99",
     "professor": "ANDRE LUIZ MOURA DOS SANTOS",
@@ -60,6 +72,9 @@
     ]
   },
   {
+    "codigo": "CC109",
+    "prereq": "CC091",
+    "prereqNome": "INTELIGENCIA COMPUTACIONAL",
     "nome": "REDES NEURAIS ARTIFICIAIS",
     "semestre": "99",
     "professor": "MATHEUS SANTOS ARAUJO",
@@ -70,6 +85,8 @@
     ]
   },
   {
+    "codigo": "CC115",
+    "prereq": null,
     "nome": "PROGRAMACAO E ALGORITMOS",
     "semestre": "1",
     "professor": "ANA LUIZA BESSA DE PAULA BARROS",
@@ -80,6 +97,8 @@
     ]
   },
   {
+    "codigo": "CC116",
+    "prereq": null,
     "nome": "MATEMATICA DISCRETA",
     "semestre": "1",
     "professor": "DAVI LUSTOSA DA SILVA",
@@ -90,6 +109,8 @@
     ]
   },
   {
+    "codigo": "CC117",
+    "prereq": null,
     "nome": "CALCULO DIFERENCIAL E INTEGRAL I",
     "semestre": "1",
     "professor": "ONEZIMO CARLOS VIANA CARDOSO",
@@ -100,6 +121,8 @@
     ]
   },
   {
+    "codigo": "CC118",
+    "prereq": null,
     "nome": "GEOMETRIA ANALITICA",
     "semestre": "1",
     "professor": "CLAUDIA REBOUCAS LIMA FERNANDES",
@@ -110,6 +133,8 @@
     ]
   },
   {
+    "codigo": "CC119",
+    "prereq": null,
     "nome": "ORGANIZACAO DE COMPUTADORES",
     "semestre": "1",
     "professor": "HENRIQUE VIANA OLIVEIRA",
@@ -120,6 +145,8 @@
     ]
   },
   {
+    "codigo": "CC120",
+    "prereq": "CC115",
     "nome": "PROGRAMACAO ORIENTADA A OBJETO",
     "semestre": "2",
     "professor": "PAULO HENRIQUE MENDES MAIA",
@@ -130,6 +157,8 @@
     ]
   },
   {
+    "codigo": "CC121",
+    "prereq": "CC119",
     "nome": "ARQUITETURA DE COMPUTADORES",
     "semestre": "2",
     "professor": "CARLOS HENRIQUE ORIA OLIVEIRA QUEVEDO",
@@ -140,6 +169,8 @@
     ]
   },
   {
+    "codigo": "CC122",
+    "prereq": "CC117",
     "nome": "CALCULO DIFERENCIAL E INTEGRAL II",
     "semestre": "2",
     "professor": "ANDRE LUIZ ARAUJO DA COSTA",
@@ -150,6 +181,8 @@
     ]
   },
   {
+    "codigo": "CC123",
+    "prereq": "CC118",
     "nome": "ALGEBRA LINEAR PARA COMPUTACAO",
     "semestre": "2",
     "professor": "THELMO PONTES DE ARAUJO",
@@ -160,6 +193,8 @@
     ]
   },
   {
+    "codigo": "CC124",
+    "prereq": "CC117",
     "nome": "FISICA PARA COMPUTACAO",
     "semestre": "2",
     "professor": "ZEANE VIEIRA BORGES",
@@ -170,6 +205,8 @@
     ]
   },
   {
+    "codigo": "CC125",
+    "prereq": "CC116",
     "nome": "LOGICA PARA COMPUTACAO",
     "semestre": "2",
     "professor": "HENRIQUE VIANA OLIVEIRA",
@@ -180,6 +217,8 @@
     ]
   },
   {
+    "codigo": "CC126",
+    "prereq": "CC120",
     "nome": "ESTRUTURA DE DADOS",
     "semestre": "3",
     "professor": "BONFIM AMARO JUNIOR",
@@ -190,6 +229,8 @@
     ]
   },
   {
+    "codigo": "CC127",
+    "prereq": "CC121",
     "nome": "SISTEMAS OPERACIONAIS",
     "semestre": "3",
     "professor": "CARLOS HENRIQUE ORIA OLIVEIRA QUEVEDO",
@@ -200,6 +241,8 @@
     ]
   },
   {
+    "codigo": "CC128",
+    "prereq": "CC122",
     "nome": "CALCULO DIFERENC. E INTEGRAL III",
     "semestre": "3",
     "professor": "EMANOEL FERREIRA DE SOUZA",
@@ -210,6 +253,8 @@
     ]
   },
   {
+    "codigo": "CC129",
+    "prereq": "CC123",
     "nome": "COMPUTACAO GRAFICA",
     "semestre": "3",
     "professor": "MATHEUS SANTOS ARAUJO",
@@ -220,6 +265,8 @@
     ]
   },
   {
+    "codigo": "CC130",
+    "prereq": "CC122",
     "nome": "PROBABILIDADE E ESTATISTICA",
     "semestre": "3",
     "professor": "JULIO CESAR GADELHA",
@@ -230,6 +277,8 @@
     ]
   },
   {
+    "codigo": "CC131",
+    "prereq": "CC125",
     "nome": "TEORIA DOS AUTOMATOS E LING. FORMAIS",
     "semestre": "3",
     "professor": "ANDRE LUIZ MOURA DOS SANTOS",
@@ -240,6 +289,8 @@
     ]
   },
   {
+    "codigo": "CC132",
+    "prereq": "CC120",
     "nome": "ENGENHARIA DE SOFTWARE",
     "semestre": "4",
     "professor": "MARIA ELIZABETH SUCUPIRA FURTADO",
@@ -250,6 +301,8 @@
     ]
   },
   {
+    "codigo": "CC135",
+    "prereq": "CC128",
     "nome": "CALCULO NUMERICO",
     "semestre": "4",
     "professor": "RENAN SILVA",
@@ -260,6 +313,8 @@
     ]
   },
   {
+    "codigo": "CC136",
+    "prereq": "CC131",
     "nome": "TEORIA DA COMPUTABILIDADE",
     "semestre": "4",
     "professor": "BONFIM AMARO JUNIOR",
@@ -270,6 +325,8 @@
     ]
   },
   {
+    "codigo": "CC137",
+    "prereq": "CC120",
     "nome": "BANCO DE DADOS",
     "semestre": "4",
     "professor": "GUY BARROSO",
@@ -280,6 +337,8 @@
     ]
   },
   {
+    "codigo": "CC138",
+    "prereq": "CC127",
     "nome": "PROGRAMACAO CONCORRENTE E PARALELA",
     "semestre": "5",
     "professor": "MARCIAL PORTO FERNANDEZ",
@@ -290,6 +349,8 @@
     ]
   },
   {
+    "codigo": "CC140",
+    "prereq": "CC131",
     "nome": "INTELIGENCIAL COMPUTACIONAL",
     "semestre": "5",
     "professor": "GUSTAVO AUGUSTO LIMA DE CAMPOS",
@@ -300,6 +361,8 @@
     ]
   },
   {
+    "codigo": "CC141",
+    "prereq": "CC132",
     "nome": "ANALISE E PROJETO DE SOFTWARE",
     "semestre": "5",
     "professor": "MATHEUS HENRIQUE ESTEVES PAIXAO",
@@ -310,6 +373,8 @@
     ]
   },
   {
+    "codigo": "CC142",
+    "prereq": "CC133",
     "nome": "PROJETO E ANALISE DE ALGORITMOS",
     "semestre": "5",
     "professor": "HENRIQUE VIANA OLIVEIRA",
@@ -320,6 +385,8 @@
     ]
   },
   {
+    "codigo": "CC144",
+    "prereq": "CC123",
     "nome": "PROCESSAMENTO DE IMAGENS",
     "semestre": "6",
     "professor": "THELMO PONTES DE ARAUJO",
@@ -330,6 +397,8 @@
     ]
   },
   {
+    "codigo": "CC144",
+    "prereq": "CC123",
     "nome": "PROCESSAMENTO DE IMAGENS",
     "semestre": "6",
     "professor": "MATHEUS SANTOS ARAUJO",
@@ -340,6 +409,8 @@
     ]
   },
   {
+    "codigo": "CC145",
+    "prereq": "CC132",
     "nome": "INTERACAO HUMANO COMPUTADOR",
     "semestre": "6",
     "professor": "MARIA ELIZABETH SUCUPIRA FURTADO",
@@ -350,6 +421,8 @@
     ]
   },
   {
+    "codigo": "CC146",
+    "prereq": "CC139",
     "nome": "SISTEMAS DISTRIBUIDOS",
     "semestre": "6",
     "professor": "MARCIAL PORTO FERNANDEZ",
@@ -360,6 +433,8 @@
     ]
   },
   {
+    "codigo": "CC147",
+    "prereq": "CC136",
     "nome": "COMPILADORES",
     "semestre": "6",
     "professor": "ANDRE LUIZ MOURA DOS SANTOS",
@@ -370,6 +445,8 @@
     ]
   },
   {
+    "codigo": "CC148",
+    "prereq": null,
     "nome": "INFORMATICA NA SOCIEDADE E ETICA",
     "semestre": "7",
     "professor": "ANDRE LUIZ MOURA DOS SANTOS",
@@ -380,6 +457,8 @@
     ]
   },
   {
+    "codigo": "CC149",
+    "prereq": "CC140",
     "nome": "CIENCIA DE DADOS",
     "semestre": "7",
     "professor": "ANA LUIZA BESSA DE PAULA BARROS",
@@ -390,6 +469,8 @@
     ]
   },
   {
+    "codigo": "CC150",
+    "prereq": "CC132",
     "nome": "ADMINISTRACAO E EMPREEND. P/ COMPUTACAO",
     "semestre": "7",
     "professor": "JORGE LUIZ DE SOUZA EVARISTO",
@@ -402,6 +483,8 @@
     ]
   },
   {
+    "codigo": "CC151",
+    "prereq": "CC142",
     "nome": "PESQUISA EM COMPUTACAO",
     "semestre": "7",
     "professor": "JERFFESON TEIXEIRA DE SOUZA",
@@ -412,6 +495,8 @@
     ]
   },
   {
+    "codigo": "CC152",
+    "prereq": null,
     "nome": "ESTAGIO",
     "semestre": "7",
     "professor": "JOSE EVERARDO BESSA MAIA",
@@ -424,6 +509,8 @@
     ]
   },
   {
+    "codigo": "CC153",
+    "prereq": "CC151",
     "nome": "PROJETO FINAL",
     "semestre": "8",
     "professor": "GUY BARROSO",
@@ -434,6 +521,8 @@
     ]
   },
   {
+    "codigo": "CC154",
+    "prereq": null,
     "nome": "EXTENSAO I",
     "semestre": "5",
     "professor": "MARIA ELIZABETH SUCUPIRA FURTADO",
@@ -446,6 +535,8 @@
     ]
   },
   {
+    "codigo": "CC155",
+    "prereq": null,
     "nome": "EXTENSAO II",
     "semestre": "6",
     "professor": "ISMAYLE DE SOUSA SANTOS",
@@ -456,6 +547,8 @@
     ]
   },
   {
+    "codigo": "CC156",
+    "prereq": null,
     "nome": "EXTENSAO III",
     "semestre": "7",
     "professor": "PAULO HENRIQUE MENDES MAIA",
@@ -466,6 +559,8 @@
     ]
   },
   {
+    "codigo": "CC157",
+    "prereq": null,
     "nome": "EXTENSAO IV",
     "semestre": "8",
     "professor": "JERFFESON TEIXEIRA DE SOUZA",
@@ -476,6 +571,8 @@
     ]
   },
   {
+    "codigo": "CC158",
+    "prereq": "CC139",
     "nome": "SEGURANCA EM REDES",
     "semestre": "99",
     "professor": "RAFAEL LOPES GOMES",
@@ -486,6 +583,8 @@
     ]
   },
   {
+    "codigo": "CC202",
+    "prereq": "CC140",
     "nome": "TOPIC. ESPECIAIS INTELIG. COMPUTACIONA",
     "semestre": "99",
     "professor": "BONFIM AMARO JUNIOR",
@@ -496,6 +595,8 @@
     ]
   },
   {
+    "codigo": "CC203",
+    "prereq": null,
     "nome": "EXTENSAO V",
     "semestre": "8",
     "professor": "GUY BARROSO",
@@ -506,6 +607,8 @@
     ]
   },
   {
+    "codigo": "CT923",
+    "prereq": null,
     "nome": "ESTAGIO II",
     "semestre": "9",
     "professor": "FERNANDO ANTONIO RIVAS MAXIMUS DENIS",
@@ -516,6 +619,8 @@
     ]
   },
   {
+    "codigo": "CC153",
+    "prereq": "CC151",
     "nome": "PROJETO FINAL",
     "semestre": "9",
     "professor": "GUY BARROSO",
@@ -526,6 +631,8 @@
     ]
   },
   {
+    "codigo": null,
+    "prereq": null,
     "nome": "ESTATÍSTICA",
     "semestre": "",
     "professor": "JULIO CESAR GADELHA",

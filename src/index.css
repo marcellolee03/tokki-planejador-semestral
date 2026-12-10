@@ -520,10 +520,16 @@ button:disabled { cursor: not-allowed; }
   border: 1px solid var(--line-strong);
   background: var(--paper);
 }
+.course-entry[aria-disabled=true] {
+  border-color: var(--line);
+  background: var(--accent-soft);
+  color: var(--muted);
+  cursor: not-allowed;
+}
 @media (any-hover: hover) {
   .calendar-grid:where(:has(.calendar-event[data-hovered]:hover)) .calendar-event[data-hovered] { z-index: 3; }
   .calendar-event[data-hovered]:hover { z-index: 4; }
-  .course-list > li:hover > .course-entry:not([data-dragging]),
+  .course-list > li:hover > .course-entry:not([data-dragging], [aria-disabled=true]),
   .calendar-grid:where(:has(.calendar-event[data-hovered]:hover)) .calendar-event[data-hovered] > .calendar-event-card {
     border-color: var(--ink);
     translate: 3px -3px;
@@ -583,6 +589,11 @@ button:disabled { cursor: not-allowed; }
   cursor: pointer;
 }
 .course-completion[data-complete=true] { color: var(--ink); }
+.course-entry[aria-disabled=true] .course-completion {
+  color: inherit;
+  cursor: inherit;
+}
+.course-entry[aria-disabled=true] .course-completion input:disabled { cursor: inherit; }
 
 @media (width >= 960px) {
   .planner-shell {
