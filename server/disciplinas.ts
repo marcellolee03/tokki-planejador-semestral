@@ -5,14 +5,20 @@ import { dirname, resolve } from 'node:path'
 import { applyEdits, modify } from 'jsonc-parser'
 import type { Plugin, PreviewServer, ViteDevServer } from 'vite'
 import { motivoParaRecusarInclusao, type CalendarioSalvo } from '../src/models/Calendario.ts'
-import { codigosDasDisciplinasConcluidas, type Disciplina, type RegistroDisciplina } from '../src/models/Disciplina.ts'
+import {
+  codigosDasDisciplinasConcluidas,
+  mesmoCodigo,
+  motivoParaRecusarConclusao,
+  type Disciplina,
+  type RegistroDisciplina,
+} from '../src/models/Disciplina.ts'
 
 type DisciplinaSalva = Omit<Disciplina, 'concluida'> & { concluida?: unknown }
 type CampoMarcacao = 'concluida' | 'selecionada'
-type RecusaInclusao = { erro: string; codigo: 'inclusao_recusada' }
-type DadosResposta = RegistroDisciplina[] | CalendarioSalvo | { concluida: boolean } | { selecionada: boolean } | { erro: string } | RecusaInclusao
+type RecusaOperacao = { erro: string; codigo: 'inclusao_recusada' | 'conclusao_recusada' }
+type DadosResposta = RegistroDisciplina[] | CalendarioSalvo | { concluida: boolean } | { selecionada: boolean } | { erro: string } | RecusaOperacao
 type StatusGravacao = 200 | 404 | 409
-type ResultadoGravacao = StatusGravacao | RecusaInclusao
+type ResultadoGravacao = StatusGravacao | RecusaOperacao
 
 const rotaDisciplinas = '/api/disciplinas'
 const rotaCalendario = '/api/calendario'
@@ -84,17 +90,37 @@ async function gravarArquivo(arquivo: string, atualizado: string, operacao: 'cri
   }
 }
 
-async function gravarConclusao(arquivo: string, chave: string, concluida: boolean): Promise<StatusGravacao> {
+async function gravarConclusao(
+  arquivo: string,
+  arquivoCalendario: string,
+  chave: string,
+  concluida: boolean,
+): Promise<ResultadoGravacao> {
   const original = await readFile(arquivo, 'utf8')
   const disciplinas = JSON.parse(original) as DisciplinaSalva[]
-  const indices = disciplinas.flatMap((disciplina, indice) => (
-    chaveDaDisciplina(disciplina) === chave ? [indice] : []
+  const registros = disciplinas.map(criarRegistroDisciplina)
+  const indices = registros.flatMap((registro, indice) => (
+    registro.chave === chave ? [indice] : []
   ))
 
   if (indices.length === 0) return 404
   if (indices.length > 1) return 409
 
-  const atualizado = applyEdits(original, modify(original, [indices[0], 'concluida'], concluida, {}))
+  const calendario = await lerCalendario(arquivoCalendario)
+  const selecionadas = new Set(calendario.disciplinas)
+  const registrosNoCalendario = registros.filter((registro) => selecionadas.has(registro.chave))
+  const registroAlvo = registros[indices[0]]
+  const erro = motivoParaRecusarConclusao(registroAlvo, concluida, registros, registrosNoCalendario)
+  if (erro) return { erro, codigo: 'conclusao_recusada' }
+
+  const indicesParaAtualizar = registros.flatMap((registro, indice) => (
+    indice === indices[0] || mesmoCodigo(registro.disciplina, registroAlvo.disciplina) ? [indice] : []
+  ))
+
+  let atualizado = original
+  for (const indice of indicesParaAtualizar) {
+    atualizado = applyEdits(atualizado, modify(atualizado, [indice, 'concluida'], concluida, {}))
+  }
   if (atualizado !== original) await gravarArquivo(arquivo, atualizado)
 
   return 200
@@ -136,7 +162,7 @@ async function gravarSelecao(arquivo: string, arquivoDisciplinas: string, chave:
 
     const registrosNoCalendario = registros.filter((registro) => selecionadas.has(registro.chave))
     const codigosConcluidos = codigosDasDisciplinasConcluidas(registros)
-    const erro = motivoParaRecusarInclusao(correspondencias[0], registrosNoCalendario, codigosConcluidos)
+    const erro = motivoParaRecusarInclusao(correspondencias[0], registrosNoCalendario, codigosConcluidos, registros)
     if (erro) return { erro, codigo: 'inclusao_recusada' }
 
     selecionadas.add(chave)
@@ -163,8 +189,8 @@ export default function disciplinasApi(): Plugin {
 
       try {
         if (requisicao.method === 'GET') {
+          await gravacaoAnterior
           if (calendario) {
-            await gravacaoAnterior
             return responder(resposta, 200, await lerCalendario(arquivoCalendario))
           }
 
@@ -191,7 +217,7 @@ export default function disciplinasApi(): Plugin {
         const { chave, marcada } = pedido
         const gravacao = gravacaoAnterior.then(() => calendario
           ? gravarSelecao(arquivoCalendario, arquivoDisciplinas, chave, marcada)
-          : gravarConclusao(arquivoDisciplinas, chave, marcada))
+          : gravarConclusao(arquivoDisciplinas, arquivoCalendario, chave, marcada))
         gravacaoAnterior = gravacao.catch(() => {})
         const resultado = await gravacao
 

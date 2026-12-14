@@ -32,19 +32,6 @@ const MARGEM_VIEWPORT = 8
 const DISTANCIA_GATILHO = 8
 const ATRASO_PADRAO = 250
 
-function combinarRefs<T>(...refs: Array<Ref<T> | undefined>) {
-  return (instancia: T | null) => {
-    for (const ref of refs) {
-      if (!ref) continue
-      if (typeof ref === 'function') {
-        ref(instancia)
-      } else {
-        ref.current = instancia
-      }
-    }
-  }
-}
-
 function calcularCoordenadas(
   alvo: DOMRect,
   flutuante: DOMRect,
@@ -119,6 +106,16 @@ export default function Tooltip({
   const [coordenadas, setCoordenadas] = useState<Coordenadas | null>(null)
 
   const ativo = Boolean(mensagem) && !desabilitado
+  const refFilho = children.props.ref
+
+  const definirRefGatilho = useCallback((instancia: HTMLElement | null) => {
+    gatilhoRef.current = instancia
+    if (!refFilho) return
+    if (typeof refFilho === 'function') {
+      return refFilho(instancia)
+    }
+    refFilho.current = instancia
+  }, [refFilho])
 
   const cancelarTimer = useCallback(() => {
     if (timerRef.current !== null) {
@@ -188,7 +185,7 @@ export default function Tooltip({
     : describedByExistente
 
   const gatilho = cloneElement(children, {
-    ref: combinarRefs(children.props.ref, gatilhoRef),
+    ref: definirRefGatilho,
     'aria-describedby': describedBy,
     onMouseEnter: (evento) => {
       children.props.onMouseEnter?.(evento)

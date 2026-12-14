@@ -114,8 +114,7 @@ button:disabled { cursor: not-allowed; }
   letter-spacing: normal;
 }
 
-.calendar-count { margin-block-start: 4px; font-variant-numeric: tabular-nums; }
-.calendar-count, .planner-note { color: var(--muted); font-size: .8125rem; }
+.planner-note { color: var(--muted); font-size: .8125rem; }
 .calendar-index-link, .calendar-days { display: none; }
 
 .planner-error {
@@ -418,18 +417,38 @@ button:disabled { cursor: not-allowed; }
 }
 .course-search-body:not([hidden]) { display: flow-root; }
 .course-search-body { flex: none; padding-inline: 16px; overflow: clip; }
+.course-search-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin-block-end: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+.course-search-field:focus-within { background: var(--recessed); }
 .course-search-input {
   display: block;
   min-inline-size: 0;
-  margin-block-end: 12px;
   inline-size: 100%;
-  padding: 6px 8px;
-  border: 1px solid var(--line-strong);
-  background: var(--paper);
+  padding: 6px 4px 6px 8px;
+  background: transparent;
   font-size: .875rem;
 }
-.course-search-input:focus { outline: none; background: var(--recessed); }
+.course-search-input:focus { outline: none; }
 .course-search-input::placeholder { color: var(--muted); font-size: .75rem; }
+.course-search-input::-webkit-search-cancel-button { appearance: none; }
+.course-search-clear {
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  margin-inline-end: 2px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+.course-search-clear:hover { background: var(--accent-soft); color: var(--ink); }
+.course-search-clear:focus-visible { outline-offset: -2px; }
 .course-search-results { padding-inline: 15px; }
 
 .course-progress {
@@ -439,7 +458,6 @@ button:disabled { cursor: not-allowed; }
   color: var(--muted);
   font-size: .8125rem;
 }
-.course-progress strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .course-progress-track {
   block-size: 2px;
   overflow: hidden;
@@ -637,11 +655,6 @@ button:disabled { cursor: not-allowed; }
   cursor: pointer;
 }
 .course-completion[data-complete=true] { color: var(--ink); }
-.course-entry[aria-disabled=true] .course-completion {
-  color: inherit;
-  cursor: inherit;
-}
-.course-entry[aria-disabled=true] .course-completion input:disabled { cursor: inherit; }
 
 @media (width >= 960px) {
   .planner-shell {

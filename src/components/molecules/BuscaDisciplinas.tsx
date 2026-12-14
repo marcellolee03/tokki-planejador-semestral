@@ -85,12 +85,12 @@ export default function BuscaDisciplinas({ busca, setBusca, children }: BuscaDis
     }
 
     document.addEventListener('keydown', lidarComTecla)
-    if (aberta) document.addEventListener('click', fecharAoClicarFora)
+    if (aberta && !busca.trim()) document.addEventListener('click', fecharAoClicarFora)
     return () => {
       document.removeEventListener('keydown', lidarComTecla)
       document.removeEventListener('click', fecharAoClicarFora)
     }
-  }, [aberta, abrirBusca, fecharBusca, setBusca])
+  }, [aberta, abrirBusca, busca, fecharBusca, setBusca])
 
   return (
     <>
@@ -112,15 +112,25 @@ export default function BuscaDisciplinas({ busca, setBusca, children }: BuscaDis
         </button>
       </div>
       <div ref={corpo} id={id} className="course-search-body" hidden={!aberta}>
-        <input
-          ref={campo}
-          type="search"
-          className="course-search-input"
-          aria-label="Buscar disciplinas pelo nome"
-          placeholder="Buscar disciplinas"
-          value={busca}
-          onChange={(evento) => setBusca(evento.currentTarget.value)}
-        />
+        <div className="course-search-field">
+          <input
+            ref={campo}
+            type="search"
+            className="course-search-input"
+            aria-label="Buscar disciplinas pelo nome"
+            placeholder="Buscar disciplinas"
+            value={busca}
+            onChange={(evento) => setBusca(evento.currentTarget.value)}
+          />
+          <button
+            type="button"
+            className="course-search-clear"
+            aria-label="Fechar busca"
+            onClick={fecharBusca}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
       </div>
     </>
   )

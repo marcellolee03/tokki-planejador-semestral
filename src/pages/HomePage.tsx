@@ -5,7 +5,12 @@ import Sidebar from '../components/organisms/Sidebar'
 import useToast from '../hooks/useToast'
 import { motivoParaRecusarInclusao } from '../models/Calendario'
 import type { CalendarioSalvo } from '../models/Calendario'
-import { codigosDasDisciplinasConcluidas, type RegistroDisciplina } from '../models/Disciplina'
+import {
+  codigosDasDisciplinasConcluidas,
+  mesmoCodigo,
+  motivoParaRecusarConclusao,
+  type RegistroDisciplina,
+} from '../models/Disciplina'
 import PageLayout from '../templates/PageLayout'
 
 export default function HomePage() {
@@ -62,11 +67,30 @@ export default function HomePage() {
   }, [notificar])
 
   async function atualizarConclusao(chave: string, concluida: boolean) {
+    const registroAlvo = registrosPorChave.get(chave)
+    if (registroAlvo && registros) {
+      const motivo = motivoParaRecusarConclusao(registroAlvo, concluida, registros, registrosNoCalendario)
+      if (motivo) {
+        notificar(motivo)
+        return
+      }
+    }
+
     const resposta = await fetch('/api/disciplinas', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chave, concluida }),
+      keepalive: true,
     })
+
+    if (resposta.status === 409) {
+      const { erro, codigo }: { erro: string; codigo?: string } = await resposta.json()
+      if (codigo === 'conclusao_recusada') {
+        notificar(erro)
+        return
+      }
+      throw new Error(erro)
+    }
 
     if (!resposta.ok) {
       const { erro }: { erro: string } = await resposta.json()
@@ -74,7 +98,7 @@ export default function HomePage() {
     }
 
     setRegistros((anteriores) => anteriores?.map((registro) => (
-      registro.chave === chave
+      registro.chave === chave || (registroAlvo !== undefined && mesmoCodigo(registro.disciplina, registroAlvo.disciplina))
         ? { ...registro, disciplina: { ...registro.disciplina, concluida } }
         : registro
     )) ?? null)
@@ -86,7 +110,7 @@ export default function HomePage() {
 
     const registro = registrosPorChave.get(chave)
     if (selecionada && registro) {
-      const motivo = motivoParaRecusarInclusao(registro, registrosNoCalendario, codigosConcluidos)
+      const motivo = motivoParaRecusarInclusao(registro, registrosNoCalendario, codigosConcluidos, registros ?? [])
       if (motivo) {
         notificar(motivo)
         return
@@ -173,7 +197,7 @@ export default function HomePage() {
             />
           )}
         </Sidebar>
-        <footer className="planner-credit" lang="en">
+        <footer className="planner-credit" lang="pt-BR">
           <span lang="ko">토끼</span> Planejador Semestral por{' '}
           <a href="https://github.com/marcellolee03">@marcellolee03</a>
         </footer>

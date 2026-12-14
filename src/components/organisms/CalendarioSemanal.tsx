@@ -62,7 +62,12 @@ export default function CalendarioSemanal({ registros, onAdicionar, onRemover }:
         <div className="calendar-heading">
           <h1 id="titulo-calendario">
             <span lang="ko">주간 시간표</span>
-            <span className="planner-heading-translation">Cronograma Semanal - {registros.length} disciplinas selecionadas</span>
+            <span className="planner-heading-translation">Cronograma Semanal -
+              {
+                registros.length === 1
+                  ? `${registros.length} disciplina selecionada`
+                  : `${registros.length} disciplinas selecionadas`
+              }</span>
           </h1>
         </div>
         <div className="calendar-toolbar-end">

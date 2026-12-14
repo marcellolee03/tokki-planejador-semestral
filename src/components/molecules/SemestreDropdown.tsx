@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
 import recolherConteudo from './recolherConteudo'
 
@@ -24,6 +24,8 @@ export default function SemestreDropdown({ semestre, grupo, concluidas, total, c
   const completo = total > 0 && concluidas === total
   const recolhimento = useRef<Animation | null>(null)
   const corpo = useRef<HTMLDivElement>(null)
+
+  useEffect(() => () => recolhimento.current?.cancel(), [])
 
   function recolherSemestre(evento: MouseEvent<HTMLElement>) {
     const menu = evento.currentTarget.closest('details')

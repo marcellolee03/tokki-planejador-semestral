@@ -1,4 +1,4 @@
-import { temPreRequisitoPendente, type RegistroDisciplina } from './Disciplina.ts'
+import { mensagemPreRequisitoPendente, mesmoCodigo, temPreRequisitoPendente, type RegistroDisciplina } from './Disciplina.ts'
 
 export const TIPO_ARRASTE_DISCIPLINA = 'application/x-academia-disciplina'
 export const TIPO_ARRASTE_EVENTO = 'application/x-academia-evento'
@@ -51,14 +51,22 @@ export function motivoParaRecusarInclusao(
   registro: RegistroDisciplina,
   registrosNoCalendario: readonly RegistroDisciplina[],
   codigosConcluidos: ReadonlySet<string>,
+  todosRegistros: readonly RegistroDisciplina[] = [],
 ) {
   const motivos = []
-  if (registro.disciplina.concluida) motivos.push('A disciplina já está concluída.')
-  if (temPreRequisitoPendente(registro.disciplina, codigosConcluidos)) {
-    motivos.push(`É preciso concluir o pré-requisito ${registro.disciplina.prereq}.`)
+  const codigo = registro.disciplina.codigo
+  const jaConcluida = registro.disciplina.concluida || (codigo != null && codigosConcluidos.has(codigo))
+  if (jaConcluida) motivos.push('A disciplina já está concluída.')
+  if (registrosNoCalendario.some((item) => item.chave !== registro.chave && mesmoCodigo(item.disciplina, registro.disciplina))) {
+    motivos.push('Outra turma desta disciplina já está no calendário.')
   }
-  if (temConflitoDeHorario(registro, registrosNoCalendario)) motivos.push('Há conflito de horário com outra disciplina no calendário.')
-  return motivos.length ? `${motivos.join(' ')}` : ''
+  if (temPreRequisitoPendente(registro.disciplina, codigosConcluidos)) {
+    motivos.push(mensagemPreRequisitoPendente(registro.disciplina, todosRegistros))
+  }
+  if (temConflitoDeHorario(registro, registrosNoCalendario)) {
+    motivos.push('Há conflito de horário com outra disciplina no calendário.')
+  }
+  return motivos.length ? motivos.join(' ') : ''
 }
 
 function unirLetras(horarios: ReturnType<typeof indexarHorarios>, dia: string, turno: string) {

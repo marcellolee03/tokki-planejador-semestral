@@ -59,6 +59,9 @@ export default function Sidebar({
       <div className="course-index-dropzone" onDragOver={aceitarArraste} onDrop={receberEvento}>
         {total !== undefined && total > 0 && (
           <div className="course-progress">
+            <span id={`${id}-progresso`} className="sr-only">
+              Progresso de disciplinas concluídas
+            </span>
             <div
               className="course-progress-track"
               role="progressbar"

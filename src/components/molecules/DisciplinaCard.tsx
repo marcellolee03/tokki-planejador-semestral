@@ -3,6 +3,7 @@ import usePreviaDeArraste from '../../hooks/usePreviaDeArraste'
 import { TIPO_ARRASTE_DISCIPLINA } from '../../models/Calendario'
 import { formatarNome } from '../../models/Disciplina'
 import type { Disciplina } from '../../models/Disciplina'
+import Checkbox from '../atoms/Checkbox'
 import Tooltip from '../atoms/Tooltip'
 
 interface DisciplinaCardProps {
@@ -70,16 +71,15 @@ export default function DisciplinaCard({
           onDragEnd={encerrarArraste}
         />
       )}
-      <label className="course-completion" data-complete={concluida}>
-        <input
-          type="checkbox"
-          checked={concluida}
-          disabled={desabilitada || gravando}
-          onChange={(event) => atualizarConclusao(event.currentTarget.checked)}
-          aria-label={`Concluída — ${nomeDisciplina}`}
-        />
-        Concluída
-      </label>
+      <Checkbox
+        label="Concluída"
+        className="course-completion"
+        labelProps={{ 'data-complete': concluida }}
+        checked={concluida}
+        disabled={gravando}
+        onChange={(event) => atualizarConclusao(event.currentTarget.checked)}
+        aria-label={`Concluída — ${nomeDisciplina}`}
+      />
       {erro && <p role="alert" className="planner-error">Não foi possível salvar. Tente novamente.</p>}
       </article>
     </Tooltip>
