@@ -3,6 +3,7 @@ import usePreviaDeArraste from '../../hooks/usePreviaDeArraste'
 import { letrasDosBlocos, TIPO_ARRASTE_EVENTO } from '../../models/Calendario'
 import type { FaixaDoCalendario } from '../../models/Calendario'
 import { formatarNome } from '../../models/Disciplina'
+import Tooltip from '../atoms/Tooltip'
 
 interface EventoCalendarioProps {
   faixa: FaixaDoCalendario
@@ -49,22 +50,25 @@ export default function EventoCalendario({
   }
 
   return (
-    <div
-      ref={cartao}
-      className="calendar-event"
-      role="group"
-      tabIndex={arrastando ? -1 : 0}
-      draggable
-      data-disciplina={chave}
-      data-dragging={arrastando || undefined}
-      data-hovered={sobCursor && !arrastando || undefined}
-      data-focused={emFoco || undefined}
-      data-single={duracao === 1}
-      aria-label={`${nomeDisciplina} com ${nomeProfessor}`}
-      aria-keyshortcuts="Delete"
-      aria-description={`${dia}, ${turno}, ${blocos.join(', ')}${totalColunas > 1 ? ', horário sobreposto' : ''}. Pressione Delete para remover do calendário.`}
-      title={`${nomeDisciplina} · ${nomeProfessor} · ${blocos.join('')} · Arraste para Disciplinas ou pressione Delete para remover`}
-      style={{
+    <Tooltip
+      mensagem={`${nomeDisciplina} · ${nomeProfessor} · ${blocos.join('')}`}
+      desabilitado={arrastando}
+    >
+      <div
+        ref={cartao}
+        className="calendar-event"
+        role="group"
+        tabIndex={arrastando ? -1 : 0}
+        draggable
+        data-disciplina={chave}
+        data-dragging={arrastando || undefined}
+        data-hovered={sobCursor && !arrastando || undefined}
+        data-focused={emFoco || undefined}
+        data-single={duracao === 1}
+        aria-label={`${nomeDisciplina} com ${nomeProfessor}`}
+        aria-keyshortcuts="Delete"
+        aria-description={`${dia}, ${turno}, ${blocos.join(', ')}${totalColunas > 1 ? ', horário sobreposto' : ''}. Pressione Delete para remover do calendário.`}
+        style={{
         '--event-shade': `${tom}%`,
         insetInlineStart: `calc(${coluna / totalColunas * 100}% + 2px)`,
         inlineSize: `calc(${100 / totalColunas}% - 4px)`,
@@ -88,7 +92,8 @@ export default function EventoCalendario({
       <span className="calendar-event-card">
         <span className="calendar-event-name">{nomeDisciplina}</span>
         {nomeCurtoProfessor && <span className="calendar-event-instructor">{nomeCurtoProfessor}</span>}
-      </span>
-    </div>
+        </span>
+      </div>
+    </Tooltip>
   )
 }

@@ -205,6 +205,54 @@ button:disabled { cursor: not-allowed; }
   to { transform: scaleX(0); }
 }
 
+.tooltip {
+  position: fixed;
+  z-index: 12;
+  max-inline-size: min(20rem, calc(100vw - 16px));
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.tooltip[data-ready] {
+  visibility: visible;
+}
+
+.tooltip-card {
+  padding: 7px 10px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: var(--course-lift-shadow);
+  color: var(--ink);
+  font-size: .75rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tooltip[data-ready] > .tooltip-card {
+    animation: tooltip-enter 120ms ease-out both;
+  }
+
+  .tooltip[data-placement=bottom] > .tooltip-card {
+    --tooltip-offset-y: -4px;
+  }
+
+  .tooltip[data-placement=left] > .tooltip-card {
+    --tooltip-offset-x: 4px;
+  }
+
+  .tooltip[data-placement=right] > .tooltip-card {
+    --tooltip-offset-x: -4px;
+  }
+}
+
+@keyframes tooltip-enter {
+  from {
+    opacity: 0;
+    transform: translate(var(--tooltip-offset-x, 0px), var(--tooltip-offset-y, 4px));
+  }
+}
+
 .calendar-dropzone, .course-index-dropzone { position: relative; isolation: isolate; }
 .calendar-dropzone { --drop-inset-start: var(--calendar-grid-heading); }
 .planner-workspace:has(.course-entry[data-dragging]) .calendar-dropzone::after,
