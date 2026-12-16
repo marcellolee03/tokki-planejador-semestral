@@ -7,7 +7,7 @@ O 토끼 é um planejador acadêmico em React e TypeScript. Ele organiza as disc
 Com Node.js 22.12 ou superior, instale as dependências e inicie o servidor na pasta do projeto.
 
 ```sh
-npm ci
+npm i
 npm run dev
 ```
 
